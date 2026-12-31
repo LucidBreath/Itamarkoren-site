@@ -550,7 +550,8 @@ nav.bar .more{display:none}
 .revs .rev .by{font-weight:700}
 @media(max-width:860px){.revs{grid-template-columns:1fr}}
 .revs .rev .shu{font-family:inherit}
-.ceremony .sim{position:absolute;z-index:2;inset-inline-end:12px;bottom:12px;padding:2px 10px;border-radius:99px;background:rgba(15,47,51,.72);color:#fff;font-size:13px;font-style:normal}
+.revmore{margin:22px 0 32px;max-width:none}
+.alt .revs .rev{background:#fff}
 @media(max-width:700px){.ceremony{aspect-ratio:4/3}}
 nav.bar a{color:#fff}
 .benef b,.benef .src a{color:#0B6A6E}
