@@ -78,12 +78,24 @@ if (M.ripple) {
     b.addEventListener('blur', drain);
   });
 }
+let stopped = calm || sessionStorage.getItem('still') === '1';
+{
+  const b = $('.vpause'), vids = $$('video[autoplay]');
+  const set = s => {
+    stopped = s;
+    vids.forEach(v => { if (s) { v.autoplay = false; v.pause(); } else v.play().catch(() => {}); });
+    if (s) $$('.card[data-vid] video').forEach(v => v.pause());
+    if (b) { b.classList.toggle('still', s); b.setAttribute('aria-label', s ? 'הפעלת הסרטונים' : 'עצירת הסרטונים'); }
+  };
+  if (stopped) set(true);
+  if (b) b.addEventListener('click', () => { set(!stopped); sessionStorage.setItem('still', stopped ? '1' : '0'); });
+}
 $$('a.door').forEach(addWater);
 const cards = [...(M.tide ? $$('a.door') : []), ...(M.areas ? $$('.card[data-vid]') : [])];
 function setCard(c, on) {
   c.classList.toggle('wet', on);
   const v = $('video', c); if (!v) return;
-  if (on && !calm) { if (!v.src) v.src = c.dataset.vid; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+  if (on && !stopped) { if (!v.src) v.src = c.dataset.vid; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
 }
 if (touch) {
   const mid = new IntersectionObserver(es => es.forEach(e => setCard(e.target, e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' });
